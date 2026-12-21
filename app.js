@@ -1,73 +1,75 @@
-let listaDeNumerosSorteados = [];
-let numeroLimite = 10;
-let numeroSecreto = gerarNumeroAleatorio();
+let numerosSorteados = [];
+let limite =  100;
+let senhaSecreta = gerarNumero();
 let tentativas = 1;
+let: mensagemLimite = `escolha um número entre 1 e ${limite}.`;
 
 function exibirTextoNaTela(tag, texto) {
     let campo = document.querySelector(tag);
     campo.innerHTML = texto;
-    responsiveVoice.speak(texto, 'Brazilian Portuguese Female', {rate:1.2});
+     if ('speechSynthesis' in window) {
+        let utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'pt-BR'; 
+        utterance.rate = 1.2; 
+        window.speechSynthesis.speak(utterance); 
+    } else {
+        console.log("Web Speech API não suportada neste navegador.");
+    }
 }
-
-function exibirMensagemInicial() {
-    exibirTextoNaTela('h1', 'Jogo do número secreto');
-    exibirTextoNaTela('p', 'Escolha um número entre 1 e 10');
+function exibirMensagemInicial(){
+    exibirTextoNaTela('h1', "Adivinhe a senha secreta.");
+    exibirTextoNaTela('p', mensagemLimite);
 }
-
-exibirMensagemInicial();
+    exibirMensagemInicial();
 
 function verificarChute() {
     let chute = document.querySelector('input').value;
-    
-    if (chute == numeroSecreto) {
-        exibirTextoNaTela('h1', 'Acertou!');
-        let palavraTentativa = tentativas > 1 ? 'tentativas' : 'tentativa';
-        let mensagemTentativas = `Você descobriu o número secreto com ${tentativas} ${palavraTentativa}!`;
+    if (chute == senhaSecreta) {
+        exibirTextoNaTela('h1', 'Parabéns, você ACERTOU!!');
+        let palavraSingular = tentativas > 1 ? 'tentativas' : 'tentativa';
+        let mensagemTentativas = `Você acertou a senha com ${tentativas} ${palavraSingular}!`;
         exibirTextoNaTela('p', mensagemTentativas);
-        document.getElementById('reiniciar').removeAttribute('disabled');
+        document.getElementById('reiniciar').removeAttribute('disabled')
     } else {
-        if (chute > numeroSecreto) {
-            exibirTextoNaTela('p', 'O número secreto é menor');
-        } else {
-            exibirTextoNaTela('p', 'O número secreto é maior');
+        let mensagemMaior = `A senha é MAIOR, tentativa: ${tentativas}`;
+        let mensagemMenor = `A senha é MENOR, tentativa: ${tentativas}`;
+        if (chute > senhaSecreta) {
+            exibirTextoNaTela('h1', 'Quase lá, continue tentando');
+            exibirTextoNaTela('p', mensagemMenor);
         }
-        tentativas++;
-        limparCampo();
+        else {
+            exibirTextoNaTela('h1', 'Quase lá, continue tentando');
+            exibirTextoNaTela('p', mensagemMaior);
+        }
+        tentativas++
+        limparCampo()
     }
+
 }
 
-function gerarNumeroAleatorio() {
-    let numeroEscolhido = parseInt(Math.random() * numeroLimite + 1);
-    let quantidadeDeElementosNaLista = listaDeNumerosSorteados.length;
-
-    if (quantidadeDeElementosNaLista == numeroLimite) {
-        listaDeNumerosSorteados = [];
+function gerarNumero() {
+    let senhaEscolhida = parseInt(Math.random() * limite + 1);
+    let quantidadeLista = numerosSorteados.length;
+    if(quantidadeLista == limite) {
+        numerosSorteados = [];
     }
-    if (listaDeNumerosSorteados.includes(numeroEscolhido)) {
-        return gerarNumeroAleatorio();
+    if (numerosSorteados.includes(senhaEscolhida)){
+        return gerarNumero();
     } else {
-        listaDeNumerosSorteados.push(numeroEscolhido);
-        console.log(listaDeNumerosSorteados)
-        return numeroEscolhido;
+        numerosSorteados.push(senhaEscolhida);
+        console.log(numerosSorteados);
+        return senhaEscolhida;
     }
 }
-
 function limparCampo() {
     chute = document.querySelector('input');
-    chute.value = '';
+    chute.value = "";
 }
 
-function reiniciarJogo() {
-    numeroSecreto = gerarNumeroAleatorio();
+function reiniciarJogo(){
+    senhaSecreta = gerarNumero();
     limparCampo();
     tentativas = 1;
     exibirMensagemInicial();
-    document.getElementById('reiniciar').setAttribute('disabled', true)
+    document.getElementById('reiniciar').setAttribute('disabled', true);
 }
-
-
-
-
-
-
-
