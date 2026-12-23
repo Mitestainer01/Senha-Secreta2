@@ -2,7 +2,7 @@ let numerosSorteados = [];
 let limite =  100;
 let senhaSecreta = gerarNumero();
 let tentativas = 1;
-let: mensagemLimite = `escolha um número entre 1 e ${limite}.`;
+let mensagemLimite = `escolha um número entre 1 e ${limite}.`;
 
 function exibirTextoNaTela(tag, texto) {
     let campo = document.querySelector(tag);
